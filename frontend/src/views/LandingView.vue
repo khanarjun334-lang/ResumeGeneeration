@@ -1,7 +1,9 @@
 <script setup lang="ts">
   import LangSwitch from '@/components/atelier/LangSwitch.vue'
   import { useI18n } from 'vue-i18n'
+  import { useAuthStore } from '@/stores/auth'
   const { t } = useI18n()
+  const auth = useAuthStore()
 </script>
 
 <template>
@@ -9,7 +11,7 @@
     class="min-h-screen bg-paper text-ink flex flex-col antialiased selection:bg-surface-high selection:text-ink"
     style="background-color: #fbf9f5"
   >
-    <!-- TopAppBar — Stitch 1:1: hairline 1pt, paper/80 blur, sticky -->
+    <!-- TopAppBar — hairline 1pt, paper/80 blur, sticky -->
     <header
       class="bg-paper/80 backdrop-blur-sm flex justify-between items-center px-6 h-14 w-full sticky top-0 z-40 border-b"
       style="border-color: #eae8e3; background-color: rgba(251, 249, 245, 0.8)"
@@ -42,14 +44,15 @@
           >{{ t('login.login') }}</router-link
         >
         <router-link
-          to="/workbench"
+          :to="auth.isLoggedIn ? '/workbench' : '/login'"
           class="ink-pill font-inter text-[13px] leading-[20px] font-medium"
           style="font-family: 'Inter', sans-serif"
         >
-          <span class="signal-dot"></span> {{ t('common.export') }}
+          <span class="signal-dot"></span>
+          {{ auth.isLoggedIn ? t('landing.workbench') : t('landing.start') }}
         </router-link>
         <router-link
-          to="/workbench"
+          :to="auth.isLoggedIn ? '/workbench' : '/login'"
           class="w-9 h-9 rounded-full flex items-center justify-center text-ink hover:bg-stone transition-colors"
           aria-label="AI"
         >
@@ -63,7 +66,7 @@
     </header>
 
     <main class="flex-grow flex flex-col items-center">
-      <!-- Hero Section — exact Stitch layout: max-w-7xl px-lg py-4xl lg:flex-row gap-4xl -->
+      <!-- Hero Section: max-w-7xl px-lg py-4xl lg:flex-row gap-4xl -->
       <section
         class="w-full max-w-7xl px-6 py-16 lg:py-[64px] flex flex-col lg:flex-row items-center gap-10 lg:gap-16 animate-entry"
       >
@@ -100,7 +103,7 @@
           </div>
         </div>
 
-        <!-- Right: Outer Rail / A4 Canvas — Stitch faithful -->
+        <!-- Right: Outer Rail / A4 Canvas -->
         <div class="flex-1 w-full max-w-2xl relative flex justify-center">
           <!-- Stone rail -->
           <div
@@ -445,7 +448,7 @@
       </section>
     </main>
 
-    <!-- Footer — Stitch faithful: bg-surface-container-low border-t -->
+    <!-- Footer — bg-surface-container-low border-t -->
     <footer
       class="border-t flex flex-col md:flex-row justify-between items-center gap-4 px-6 lg:px-10 w-full py-6"
       style="background-color: #f5f3f0; border-color: #c7c7c0"

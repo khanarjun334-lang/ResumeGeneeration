@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useAuthStore } from '@/stores/auth'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -72,14 +71,8 @@ const router = createRouter({
 router.beforeEach((to) => {
   const token = localStorage.getItem('accessToken')
   if (to.meta.auth && !token) return '/login'
-  if (to.meta.admin) {
-    if (!token) return '/login'
-    // 前端轻拦截：游客默认非 ADMIN，减少 403 闪烁；真实由 SecurityConfig hasRole ADMIN 兜底
-    try {
-      const auth = useAuthStore()
-      if (auth.isGuest) return '/workbench'
-    } catch {}
-  }
+  // 管理员权限由后端 hasRole('ADMIN') 兜底，前端不做角色判断
+  if (to.meta.admin && !token) return '/login'
 })
 
 export default router

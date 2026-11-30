@@ -161,25 +161,6 @@ public class UserService {
     }
 
     /**
-     * 创建游客会话。
-     */
-    @Transactional(rollbackFor = Exception.class)
-    public AuthResponse createGuest() {
-        User user = new User();
-        user.setIsGuest(BizConstant.IS_GUEST);
-        user.setRole(BizConstant.USER_ROLE_USER);
-        user.setStatus(BizConstant.USER_STATUS_ACTIVE);
-        user.setDeleted(BizConstant.NOT_DELETED);
-        user.setCreatedAt(LocalDateTime.now());
-        user.setUpdatedAt(LocalDateTime.now());
-        userMapper.insert(user);
-
-        log.info("guest session created: userId={}", user.getId());
-        auditLogService.record(user.getId(), "guest_create", user.getId(), null);
-        return buildAuthResponse(user);
-    }
-
-    /**
      * 刷新 Token。
      * <p>
      * 校验顺序：

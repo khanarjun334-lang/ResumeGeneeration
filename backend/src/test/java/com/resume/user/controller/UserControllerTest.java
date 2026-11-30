@@ -50,7 +50,8 @@ class UserControllerTest {
 
     @Test
     void me_shouldRejectUnauthenticated() throws Exception {
+        // 未认证应返回 401（与生产 JwtAuthenticationEntryPoint 一致），403 仅用于已认证但无权限
         mockMvc.perform(get("/users/me"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 }

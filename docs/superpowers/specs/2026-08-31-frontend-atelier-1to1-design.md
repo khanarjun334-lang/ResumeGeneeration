@@ -1,10 +1,10 @@
 # Atelier 1:1 前端重建 — 设计稿 + API 契约分离
 
 - **日期**: 2026-08-31
-- **Stitch 源**: `projects/2026673675331218421` `Resume Atelier Design System` `Atelier Editorial`
+- **设计稿源**: `projects/2026673675331218421` `Resume Atelier Design System` `Atelier Editorial`
 - **稿件**: 13 屏 `b81b988c Marketing Landing / 32d3346 Workbench / 6f1d0e7 简历列表 / 802fc19 Core Editor / 1a64a09 Core Editor Deep Detail / b51102 Mobile Editor / b57332 模板中心 / c70e2 AI Review / 8105b9 诊断详情 / 01d035 投递管理 / df319a Mobile Deep Detail` + `Design System Instance assets_01869d`
 - **契约**: `docs/API.md` (`backend/**/controller + dto + R + ResultCode` 直译)
-- **决策**: 方案 B — Token 抽取 + 组件重建 1:1，不直出 Stitch HTML
+- **决策**: 方案 B — Token 抽取 + 组件重建 1:1，不直出平台生成的 HTML
 
 ## 1. 目标与非目标
 
@@ -38,7 +38,7 @@ frontend/
 
 ## 3. 路由与 13 屏映射
 
-| 路径 | Stitch 屏 | 权限 | 核心对接 |
+| 路径 | 设计稿屏 | 权限 | 核心对接 |
 |------|-----------|------|----------|
 | `/` | `b81b988c Marketing Landing` | public | 静态 |
 | `/login` | Auth 自定义 | guest | `GET /auth/methods`, `POST /auth/login`, `POST /auth/guest`, `GET /auth/oauth/{p}/authorize` |
@@ -88,7 +88,7 @@ Pinia resumeStore { detail: ResumeDetailResponse|null, saving: boolean, error: s
 - **单测**: Vitest + Vue Test Utils 覆盖 `SectionEditor` (显隐/删除分流)、`A4Canvas` (A4 比例)、`client.ts` (刷新)
 - **联调**: MSW 模拟 `docs/API.md` 全部端点
 - **E2E**: Playwright `登录→新建→编辑→切换模板→预览→导出 PDF→分享` 与后端 `PdfService` 像素对比
-- **验收**: 13 屏与 Stitch 截图 `pixelmatch <2%`，`lighthouse` 性能 >90
+- **验收**: 13 屏与设计稿截图 `pixelmatch <2%`，`lighthouse` 性能 >90
 
 ## 8. 实施顺序
 
@@ -96,6 +96,6 @@ Pinia resumeStore { detail: ResumeDetailResponse|null, saving: boolean, error: s
 
 ## 9. 风险
 
-- Stitch `htmlCode` 为生成稿，非手工组件，直接复制会导致 `data` 硬编码 → 采用 B 方案规避
+- 平台生成的 `htmlCode` 非手工组件，直接复制会导致 `data` 硬编码 → 采用 B 方案规避
 - `version` 乐观锁需前端必传，否则 `409` 误判 → `UpdateResumeRequest.version` 必带
 - 移动端 A4 缩放 `transform scale` 需 `A4Canvas` 容器 `overflow` 处理

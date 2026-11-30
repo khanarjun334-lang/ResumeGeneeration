@@ -9,7 +9,6 @@ export const useAuthStore = defineStore('auth', () => {
   const user = ref<UserInfoResponse | null>(null)
 
   const isLoggedIn = computed(() => !!accessToken.value)
-  const isGuest = computed(() => user.value?.isGuest ?? true)
 
   async function login(account: string, password: string) {
     const { data } = await client.post('/auth/login', { account, password })
@@ -20,13 +19,6 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function loginByMethod(method: string, params: Record<string, string>) {
     const { data } = await client.post(`/auth/login/${method}`, params)
-    setAuth(data.data)
-    await fetchMe()
-    return data.data
-  }
-
-  async function guest() {
-    const { data } = await client.post('/auth/guest')
     setAuth(data.data)
     await fetchMe()
     return data.data
@@ -66,10 +58,8 @@ export const useAuthStore = defineStore('auth', () => {
     refreshToken,
     user,
     isLoggedIn,
-    isGuest,
     login,
     loginByMethod,
-    guest,
     fetchMe,
     logout,
     setAuth,

@@ -14,7 +14,6 @@ import com.resume.user.config.AuthProperties;
 import com.resume.user.dto.AuthResponse;
 import com.resume.user.security.JwtTokenProvider;
 import com.resume.user.dto.LoginRequest;
-import com.resume.user.service.GuestAccountGuard;
 import com.resume.user.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,9 +45,6 @@ class AuthControllerTest {
 
     @MockBean
     private UserService userService;
-
-    @MockBean
-    private GuestAccountGuard guestAccountGuard;
 
     @MockBean
     private AuthProviderRegistry authProviderRegistry;
@@ -103,23 +99,6 @@ class AuthControllerTest {
                 .andExpect(jsonPath("$.code").value(200))
                 .andExpect(jsonPath("$.data.userId").value("user123"))
                 .andExpect(jsonPath("$.data.accessToken").value("token123"));
-    }
-
-    @Test
-    void testGuest_Success() throws Exception {
-        AuthResponse response = new AuthResponse();
-        response.setUserId("guest123");
-        response.setAccessToken("guestToken123");
-        response.setIsGuest(true);
-
-        when(userService.createGuest()).thenReturn(response);
-        when(guestAccountGuard.tryAcquire(any())).thenReturn(true);
-
-        mockMvc.perform(post("/auth/guest"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.code").value(200))
-                .andExpect(jsonPath("$.data.userId").value("guest123"))
-                .andExpect(jsonPath("$.data.isGuest").value(true));
     }
 
     @Test

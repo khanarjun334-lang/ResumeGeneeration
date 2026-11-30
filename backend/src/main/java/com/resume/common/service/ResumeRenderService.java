@@ -401,7 +401,7 @@ public class ResumeRenderService {
     }
 
     private String renderSection(SectionDTO section, RenderOptions options) {
-        // 空数据时展示柔和占位，避免大面积留白显得“差劲”（与 magic-resume 空状态一致）
+        // 空数据时展示柔和占位，避免大面积留白显得“差劲”
         boolean isEmpty = isSectionEmpty(section);
         StringBuilder sb = new StringBuilder();
         sb.append("    <div class=\"section\">\n")

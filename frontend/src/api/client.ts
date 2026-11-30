@@ -21,14 +21,26 @@ client.interceptors.request.use((config) => {
 let refreshing = false
 let queue: Array<{ resolve: () => void; reject: (e: any) => void }> = []
 
+// 认证端点的 401 是业务凭证错误（账号/密码错误、验证码错误等），
+// 不能当作 access token 过期去刷新，否则会掩盖错误并强制跳转登录页。
+const AUTH_ENDPOINTS = [
+  '/auth/login',
+  '/auth/refresh',
+  '/auth/logout',
+  '/auth/email-code/login',
+  '/auth/sms-code/login',
+  '/auth/oauth/exchange',
+]
+
 client.interceptors.response.use(
   (res) => {
     // 业务错误仍为 200 包 R.code !=200 的由 GlobalExceptionHandler 映射为对应 HTTP
     return res
   },
   async (error) => {
-    const original = error.config
-    if (error.response?.status === 401 && !original._retry) {
+    const original = error.config || {}
+    const isAuthEndpoint = AUTH_ENDPOINTS.some((path) => (original.url || '').includes(path))
+    if (error.response?.status === 401 && !original._retry && !isAuthEndpoint) {
       if (refreshing) {
         await new Promise<void>((resolve, reject) => queue.push({ resolve, reject }))
         original.headers.Authorization = `Bearer ${localStorage.getItem('accessToken')}`
@@ -62,7 +74,7 @@ client.interceptors.response.use(
         queue = []
         localStorage.removeItem('accessToken')
         localStorage.removeItem('refreshToken')
-        window.location.href = '/login'
+        if (!window.location.pathname.startsWith('/login')) window.location.href = '/login'
         return Promise.reject(e)
       } finally {
         refreshing = false

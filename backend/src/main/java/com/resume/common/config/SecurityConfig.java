@@ -123,7 +123,9 @@ public class SecurityConfig {
             )
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/auth/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/templates", "/templates/**").permitAll()
+                // 模板缩略图为公开静态营销素材；模板清单/详情含业务数据，须登录后访问
+                .requestMatchers(HttpMethod.GET, "/templates/thumbs/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/templates", "/templates/**").authenticated()
                 .requestMatchers(HttpMethod.GET, "/share/**").permitAll()
                 .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")

@@ -14,7 +14,6 @@ import com.resume.user.auth.SmsCodeService;
 import com.resume.user.auth.UserAuthService;
 import com.resume.user.config.AuthProperties;
 import com.resume.user.dto.*;
-import com.resume.user.service.GuestAccountGuard;
 import com.resume.user.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -41,7 +40,6 @@ import java.util.Map;
 public class AuthController {
 
     private final UserService userService;
-    private final GuestAccountGuard guestAccountGuard;
     private final AuthProviderRegistry authProviderRegistry;
     private final EmailCodeService emailCodeService;
     private final SmsCodeService smsCodeService;
@@ -53,7 +51,7 @@ public class AuthController {
     @PostMapping("/login")
     public R<AuthResponse> login(@Valid @RequestBody LoginRequest request,
                                  HttpServletRequest servletRequest) {
-        // 传入客户端 IP 用于 IP 维度暴力破解/密码喷洒防御（与游客限额同口径：getRemoteAddr）
+        // 传入客户端 IP 用于 IP 维度暴力破解/密码喷洒防御
         return R.success(userService.login(request, resolveClientIp(servletRequest)));
     }
 
@@ -185,15 +183,6 @@ public class AuthController {
                     "授权码无效或已过期，请重新发起第三方登录。");
         }
         return R.success(auth);
-    }
-
-    @PostMapping("/guest")
-    public R<AuthResponse> guest(HttpServletRequest servletRequest) {
-        // 每 IP 每日游客会话限额，防止刷号
-        if (!guestAccountGuard.tryAcquire(resolveClientIp(servletRequest))) {
-            throw new BusinessException(ResultCode.RATE_LIMITED, "游客体验名额已用完，请注册账号后使用。");
-        }
-        return R.success(userService.createGuest());
     }
 
     @PostMapping("/refresh")

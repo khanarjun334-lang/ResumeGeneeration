@@ -768,12 +768,12 @@
       </div>
     </AtModal>
 
-    <!-- Kanban hint — editorial homage to Stitch 01d035, kept as mono footnote -->
+    <!-- Kanban hint — editorial tone, kept as mono footnote -->
     <p
       class="font-[JetBrains_Mono] text-[10px] leading-[14px] tracking-[0.04em] uppercase text-center"
       style="color: #8a8a87"
     >
-      Board view homage — Stitch 01d035 Kanban: Delivered · Interview · Offer · Rejected · hairline
+      Board view — Kanban: Delivered · Interview · Offer · Rejected · hairline
       0.5px #eae8e3 · mono label JetBrains Mono 11px/0.06em
     </p>
   </div>

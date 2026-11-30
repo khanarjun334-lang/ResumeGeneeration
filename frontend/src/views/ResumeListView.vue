@@ -363,7 +363,7 @@
     openMenuId.value = openMenuId.value === id ? null : id
   }
 
-  // mock thumbnails for empty state — Stitch 结构复刻
+  // mock thumbnails for empty state — A4 纸张结构
   const mockResumes = [
     {
       id: 'mock-1',
@@ -421,7 +421,7 @@
       </div>
     </header>
 
-    <!-- Filter Bar — Stitch 1:1 复刻: search + scene select + tabs -->
+    <!-- Filter Bar: search + scene select + tabs -->
     <div
       class="bg-white border border-[#eae8e3] rounded-xl p-2 flex flex-col xl:flex-row justify-between gap-3"
     >
@@ -575,7 +575,7 @@
         </div>
       </div>
 
-      <!-- Mock thumbnails — Stitch 1:1 纸张结构 -->
+      <!-- Mock thumbnails — A4 纸张结构 -->
       <div>
         <p
           class="font-[JetBrains_Mono] text-[11px] tracking-[0.08em] uppercase text-[#777871] mb-4"
@@ -642,7 +642,7 @@
       </button>
     </div>
 
-    <!-- Card Grid — Stitch card 1:1 -->
+    <!-- Card Grid — 卡片网格 -->
     <div v-else class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
       <div
         v-for="r in filteredList"
@@ -650,7 +650,7 @@
         class="group bg-white border border-[#eae8e3] rounded-xl overflow-hidden hover:shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:border-[#d6d3cf] transition-all duration-300 flex flex-col cursor-pointer"
         @click="openEditor(r.id)"
       >
-        <!-- Thumbnail — A4 paper mock (Stitch) -->
+        <!-- Thumbnail — A4 paper mock -->
         <div
           class="aspect-[210/297] bg-white p-4 flex flex-col relative overflow-hidden border-b border-[#f5f3f0]"
         >

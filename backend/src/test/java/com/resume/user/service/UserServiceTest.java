@@ -203,21 +203,6 @@ class UserServiceTest {
     }
 
     @Test
-    void createGuest_shouldReturnGuestToken() {
-        when(userMapper.insert(any(User.class))).thenAnswer(inv -> {
-            User u = inv.getArgument(0);
-            u.setId("guest_1");
-            return 1;
-        });
-
-        AuthResponse response = userService.createGuest();
-
-        assertEquals("guest_1", response.getUserId());
-        assertTrue(response.getIsGuest());
-        assertEquals("access_token", response.getAccessToken());
-    }
-
-    @Test
     void refresh_shouldRejectAccessToken() {
         // 使用真实的 JwtTokenProvider，确保 UserService.refresh 真正校验 refresh token 的类型/有效性，
         // 而不是通过 mock validateRefreshToken 来绕过校验逻辑。

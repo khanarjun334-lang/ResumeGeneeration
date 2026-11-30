@@ -14,3 +14,6 @@ frontend_login.html
 *.json.key
 ops/google-auth.json
 .superpowers/
+
+# WorkBuddy session memory / local agent data
+.workbuddy/
