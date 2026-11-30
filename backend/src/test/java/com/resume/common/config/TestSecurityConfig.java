@@ -1,6 +1,8 @@
 package com.resume.common.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.resume.common.mapper.IdempotencyRecordMapper;
+import com.resume.common.security.JwtAuthenticationEntryPoint;
 import com.resume.common.service.RateLimiter;
 import com.resume.user.security.JwtTokenProvider;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -26,10 +28,14 @@ public class TestSecurityConfig {
         http
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            // 与生产 SecurityConfig 对齐：未认证请求返回 401（而非默认 403）
+            .exceptionHandling(ex -> ex.authenticationEntryPoint(
+                    new JwtAuthenticationEntryPoint(new ObjectMapper())))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/**", "/templates", "/templates/**",
+                .requestMatchers("/auth/**", "/templates/thumbs/**",
                         "/uploads/**", "/actuator/health",
                         "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/templates", "/templates/**").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             );

@@ -21,7 +21,6 @@ export interface AuthResponse {
   accessToken: string
   refreshToken: string
   expiresIn: number
-  isGuest: boolean
 }
 export interface LoginRequest {
   account: string
@@ -36,7 +35,6 @@ export interface UserInfoResponse {
   phone?: string
   email?: string
   avatarUrl?: string
-  isGuest: boolean
 }
 
 // Resume

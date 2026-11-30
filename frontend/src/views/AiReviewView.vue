@@ -334,40 +334,38 @@
           <div v-else class="p-10 lg:p-12 flex flex-col gap-8 h-full pointer-events-none">
             <header class="border-b border-line pb-4">
               <h2 class="font-newsreader text-[28px] leading-none font-medium text-ink">
-                Jane Doe
+                示例姓名
               </h2>
               <p class="font-mono text-[11px] tracking-[0.06em] uppercase text-graphite mt-2">
-                Senior Product Designer · 8 yrs
+                高级产品设计师 · 8 年
               </p>
               <p class="text-sm text-[#464742] mt-3 leading-6">
-                Senior product designer focused on design systems and user research. Led
-                cross-functional teams to ship at scale.
+                专注设计系统与用户研究，主导跨职能团队完成规模化交付。
               </p>
             </header>
             <section>
               <h3 class="font-mono text-[11px] tracking-[0.08em] uppercase text-[#777871] mb-4">
-                Experience
+                工作经历
               </h3>
               <div class="mb-6">
                 <div class="flex justify-between items-baseline">
-                  <h4 class="font-inter text-sm font-medium text-ink">Tech Corp — Design Lead</h4>
-                  <span class="font-mono text-[11px] text-graphite">2021 — Present</span>
+                  <h4 class="font-inter text-sm font-medium text-ink">示例科技有限公司 — 设计负责人</h4>
+                  <span class="font-mono text-[11px] text-graphite">2021 — 至今</span>
                 </div>
                 <p class="text-[13px] leading-5 text-[#464742] mt-2">
-                  Led design system overhaul, increasing component reusability by 40% and reducing
-                  ship time by 30%.
+                  主导设计系统重构，组件复用率提升 40%，交付周期缩短 30%。
                 </p>
               </div>
               <div class="relative pl-4">
                 <div class="absolute -left-1 top-0 w-0.5 h-full bg-vermilion rounded-full"></div>
                 <div class="flex justify-between items-baseline">
                   <h4 class="font-inter text-sm font-medium text-ink">
-                    Startup Inc — Product Designer
+                    示例创业公司 — 产品设计师
                   </h4>
                   <span class="font-mono text-[11px] text-graphite">2018 — 2021</span>
                 </div>
                 <p class="text-[13px] leading-5 text-[#464742] mt-2">
-                  Designed user interfaces for mobile applications.
+                  负责移动端产品界面设计。
                 </p>
                 <span
                   class="inline-flex items-center gap-1 mt-2 font-mono text-[10px] tracking-widest uppercase text-vermilion"
@@ -378,10 +376,10 @@
             </section>
             <section class="mt-auto">
               <h3 class="font-mono text-[11px] tracking-[0.08em] uppercase text-[#777871] mb-2">
-                Skills
+                专业技能
               </h3>
               <p class="text-[13px] leading-5 text-[#464742]">
-                Figma, Sketch, Prototyping, User Research, Design Systems
+                Figma、Sketch、原型设计、用户研究、设计系统
               </p>
               <p v-if="missingSkills.length" class="mt-2 text-xs text-vermilion">
                 Missing: {{ missingSkills.join(', ') }}

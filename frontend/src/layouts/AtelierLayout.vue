@@ -209,8 +209,8 @@ onMounted(async () => {
   fetchUnreadCount()
   pollTimer = setInterval(fetchUnreadCount, 30000)
   document.addEventListener('click', onDocClick)
-  // admin 探测：仅当已登录且非游客时试探，避免 401 噪音
-  if (auth.isLoggedIn && !auth.isGuest) {
+  // admin 探测：仅当已登录时试探，避免 401 噪音
+  if (auth.isLoggedIn) {
     try {
       const { data } = await client.get('/admin/users/stats')
       const code = (data as any)?.code
@@ -388,10 +388,10 @@ onBeforeUnmount(() => {
           </div>
           <div class="min-w-0">
             <p class="text-[13px] font-medium text-black truncate">
-              {{ auth.user?.nickname || 'Guest' }}
+              {{ auth.user?.nickname || '用户' }}
             </p>
             <p class="font-[JetBrains_Mono] text-[11px] text-[#464742] truncate">
-              {{ auth.user?.isGuest ? '游客' : auth.user?.email || '' }}
+              {{ auth.user?.email || auth.user?.phone || '' }}
             </p>
           </div>
         </div>

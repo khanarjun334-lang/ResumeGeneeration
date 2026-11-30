@@ -209,7 +209,7 @@
 
 <template>
   <div class="p-10 lg:p-12 flex flex-col gap-8 min-w-0 bg-[#fbf9f5]">
-    <!-- TopAppBar — Stitch hairline, paper -->
+    <!-- TopAppBar — hairline, paper -->
     <header
       class="flex justify-between items-center h-14 px-6 w-full bg-[#fbf9f5] border-b sticky top-0 z-20 shrink-0"
       style="border-color: #c7c7c0"
@@ -257,7 +257,7 @@
           </p>
         </div>
 
-        <!-- Desktop Tabs — Stitch border-b + active ink underline -->
+        <!-- Desktop Tabs — border-b + active ink underline -->
         <div
           class="hidden md:flex items-center gap-1 border-b shrink-0"
           style="border-color: #c7c7c0"
@@ -326,7 +326,7 @@
         <button @click="fetchTemplates" class="h-8 px-4 rounded-full bg-black text-white text-[12px]">重试</button>
       </div>
 
-      <!-- Templates Grid — Stitch 1/2/3/4 cols, gap-xl, stagger -->
+      <!-- Templates Grid — 1/2/3/4 cols, gap-xl, stagger -->
       <div
         v-else
         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8"
@@ -370,7 +370,7 @@
               v-if="!tpl.thumbnailUrl"
               class="w-full h-full bg-[#f5f3f0] flex flex-col items-center justify-center gap-2"
             >
-              <!-- A4 paper mock for missing thumb (matches Stitch LOADING card but more editorial) -->
+              <!-- A4 paper mock for missing thumb (loading card, editorial tone) -->
               <div
                 class="w-[68%] aspect-[210/297] bg-white paper-shadow p-3 flex flex-col gap-2"
                 style="border: 0.5px solid #eae8e3"
@@ -491,7 +491,7 @@
       </div>
     </div>
 
-    <!-- Footer — Stitch bg-surface-container-low border-t -->
+    <!-- Footer — bg-surface-container-low border-t -->
     <footer class="w-full py-8 mt-auto bg-[#f5f3f0] border-t" style="border-color: #c7c7c0">
       <div
         class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-center gap-4"

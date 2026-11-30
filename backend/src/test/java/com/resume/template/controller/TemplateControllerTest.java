@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDateTime;
@@ -28,6 +29,13 @@ class TemplateControllerTest {
     private TemplateService templateService;
 
     @Test
+    void list_shouldRejectAnonymous() throws Exception {
+        mockMvc.perform(get("/templates"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @WithMockUser
     void list_shouldReturnActiveTemplates() throws Exception {
         TemplateDTO tpl = buildTemplate("tpl_1", "classic-single");
         when(templateService.listActiveTemplates()).thenReturn(List.of(tpl));
@@ -40,6 +48,7 @@ class TemplateControllerTest {
     }
 
     @Test
+    @WithMockUser
     void get_shouldReturnTemplateDetail() throws Exception {
         TemplateDTO tpl = buildTemplate("tpl_1", "classic-single");
         when(templateService.getTemplate("tpl_1")).thenReturn(tpl);
@@ -51,6 +60,7 @@ class TemplateControllerTest {
     }
 
     @Test
+    @WithMockUser
     void get_shouldReturnNotFoundWhenMissing() throws Exception {
         when(templateService.getTemplate("missing"))
                 .thenThrow(new com.resume.common.exception.BusinessException(
